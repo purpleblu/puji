@@ -1,0 +1,50 @@
+name: No7ely Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [desktop/version.txt]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Assemble desktop and run a real score through the engine
+        run: python desktop/build.py --test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: No7ely-Windows
+          path: |
+            build/out/*.exe
+            build/out/*.sha256
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: windows
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: No7ely-Windows
+      - name: Publish the new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          file=$(ls No7ely-*-Windows-x64.exe)
+          ver=${file#No7ely-}
+          ver=${ver%-Windows-x64.exe}
+          [[ "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          sha256sum -c "$file.sha256"
+          gh release create "v$ver" "$file" "$file.sha256" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "No7ely $ver · Windows x64" --notes "Local piano score recognition for images and PDFs. Includes Python, Audiveris and Java. Requires Microsoft Edge WebView2 Runtime. Unsigned build. Use the SHA-256 file to verify your download. See desktop/ in the source archive for build instructions and third-party notices."
