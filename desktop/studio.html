@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>No7ely / Score Studio</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css">
+<script defer src="desire.js"></script><script defer src="ink.js"></script><script defer src="place.js"></script><script defer src="studio.js"></script>
+</head>
+<body>
+<!--SYMBOLS-->
+<header><div class="brand"><img src="assets/logo.svg" alt="">No7ely</div><span class="mono">Score Studio &nbsp; / &nbsp; Windows 0.1</span><div class="actions"><button class="demo">Demo</button><button id="help">Guide</button><button class="pick solid"><svg><use href="#upload"/></svg>Open score</button></div></header>
+<main id="editor">
+<aside id="hero"><canvas id="dots" aria-hidden="true"></canvas>
+<div class="mono kicker">[ 01 ] &nbsp; Local workspace</div>
+<h1>Score<br>Studio<span>.</span></h1><canvas id="globe" aria-hidden="true"></canvas>
+<div class="side">
+<button class="pick import">+ Open images or PDF</button>
+<div class="mono hint">Or drop files anywhere</div>
+<div class="window"><div class="bar"><span>Recognition</span></div>
+<div class="signal"><span id="phase" class="mono">Demo</span><strong id="amount">230</strong><span id="unit" class="mono">notes</span></div><div class="rail"></div>
+<div id="details" class="mono"></div>
+<button id="retry" hidden>Retry recognition</button>
+</div>
+<div class="window keysBox"><div class="bar"><span>Pitch map</span></div><div class="keymap"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b></div><div class="keymap mono"><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>A</span><span>B</span></div></div>
+</div>
+<div class="mono vertical">SUOGUDANGQIUQIAN</div>
+<div class="sign"><img src="assets/sign-black.png" alt="no7ely × 锁骨荡秋千"><span class="mono">OFFLINE</span></div>
+</aside>
+<section class="work">
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp,application/pdf,.pdf" multiple hidden>
+<!--STATION-->
+<div class="status mono"><button id="return" hidden>My score ↗</button><span>Files stay on this computer</span><button class="pick">+ Add files</button></div>
+</div>
+<div id="drop" hidden>Drop piano scores<small>JPG / PNG / WEBP / PDF</small></div>
+</section></main>
+<dialog id="localInfo" class="window"><div class="bar"><button aria-label="Close" class="close"></button><span>No7ely / Guide</span></div><div class="message">
+<h3>Read &amp; mark.</h3>
+<p>Open scans or a PDF. Each page is recognized when you visit it. The first pass can take a minute. Pink marks the upper staff and blue the lower. Check clef changes and chords against the original.</p>
+<p>Numbers show pitches, with C = 1. Turn off Key signature to keep only accidentals within each measure. Click a mark to edit it, or choose 1–7 and click to add. Use Ctrl + Z to undo.</p>
+<p>Save each page as a PNG before closing. Edits last for this session. Recognition results are cached locally in %LOCALAPPDATA%&#92;No7ely&#92;Cache.</p>
+<p>Powered by Audiveris 5.11.0. Source and notices are in the installation folder.</p></div></dialog>
+<!--CHANGE-->
+</body></html>

@@ -10,9 +10,9 @@
 <link rel="icon" href="assets/logo.svg?v=7" type="image/svg+xml">
 <link rel="preload" href="assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script defer src="desire.js"></script>
-<script defer src="site.js?v=8"></script>
+<script defer src="site.js?v=9"></script>
 <script defer src="editor.js?v=7"></script>
 </head>
 <body id="top">
@@ -24,7 +24,7 @@
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
 </defs></svg>
 <header>
-<a class="brand" href="#top" aria-label="No7ely home"><img src="assets/logo.svg?v=7" alt="">No7ely</a>
+<a class="brand" href="#top" aria-label="No7ely home"><img src="assets/logo.svg?v=7" alt="">No7ely<img class="autograph" src="assets/sign-black.png" alt=""></a>
 <nav id="links"><a href="#desktop">Desktop</a><a href="#workflow">How it works</a><a href="#editor">Editor</a><a href="#faq">FAQ</a></nav>
 <div class="version mono"><i class="keyboard"></i>V.0.1</div>
 <button id="menu" aria-controls="links" aria-expanded="false">Menu +</button>
@@ -72,6 +72,10 @@
 <div class="miniKeys" aria-hidden="true"></div></article>
 <article class="window layers"><div class="bar"><button></button><span>Annotations</span></div>
 <div class="layer"><span class="numbers"><b class="pink">1</b><b class="blue">7</b></span><button class="switch" id="badges" aria-pressed="true" aria-label="Animated annotations">On</button></div></article>
+<article class="window velocity"><div class="bar"><button></button><span>Speed</span></div>
+<div class="dialSpeed"><button id="slower" aria-label="Slower">−</button><output for="speed" id="rate">1.5×</output><button id="faster" aria-label="Faster">+</button></div>
+<input type="range" id="speed" min="0" max="13" step="1" value="5" aria-label="Note stream speed">
+</article>
 <article class="window about"><div class="bar"><button></button><span>About</span></div>
 <div><img src="assets/logo.svg?v=7" alt=""><div><strong>No7ely</strong><br>Version 0.1<br>Made with love ♥</div></div></article>
 
@@ -122,7 +126,7 @@
 <div class="foot"><a href="#top" class="brand"><svg class="inverse" aria-hidden="true" viewBox="0 0 44 44"><use href="assets/logo.svg?v=7#mark"/></svg>No7ely</a>
 <div><a href="#desktop">Desktop</a><a href="#workflow">How it works</a><a href="#faq">FAQ</a></div>
 <div><button class="demo">Try Demo</button><button class="pick">Upload Score</button><button class="local">Local Version</button></div>
-<div class="signature" aria-label="Signature space"><!-- Author signature --></div>
+<div class="signature"><img src="assets/sign-white.png" alt="no7ely × 锁骨荡秋千"></div>
 <a href="#top">Back to top ↑</a></div>
 <svg class="fit wordmark" aria-label="No7ely" preserveAspectRatio="none"><text>NO7ELY</text></svg>
 <div class="end mono"><span>© No7ely 2026</span><span>Made with love ♥</span><span>V.0.1</span></div>

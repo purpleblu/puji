@@ -220,6 +220,7 @@ for(const panel of panels){
 }
 $('restore').onclick=()=>{
   panels.forEach(p=>{p.hidden=false;p.removeAttribute('style')})
+  setSpeed(5)
   keySelect(0)
   setBadges(true)
   setPlaying(!reduced.matches)
@@ -230,6 +231,20 @@ matchMedia('(max-width:760px)').onchange=()=>{
 }
 
 const pointers=all('.meter i'), scaleLabels=all('.scaleRow span')
+const speeds=[.02,.1,.25,.5,1,1.5,2,4,8,16,32,64,128,256]
+let speed=1.5, distanceTravelled=0
+function setSpeed(index){
+  index=Math.max(0,Math.min(speeds.length-1,Number(index)))
+  speed=speeds[index]
+  $('speed').value=index
+  $('rate').value=speed+'×'
+  $('slower').disabled=index===0
+  $('faster').disabled=index===speeds.length-1
+}
+$('speed').oninput=e=>setSpeed(e.target.value)
+$('slower').onclick=()=>setSpeed(+$('speed').value-1)
+$('faster').onclick=()=>setSpeed(+$('speed').value+1)
+setSpeed(5)
 const parade=$('parade'), pen=parade.getContext('2d')
 const colors=['#064fdf','#db0064']
 const keyNames=['C','D','E','F','G','A','B']
@@ -262,7 +277,9 @@ function animate(){
   cancelAnimationFrame(frame)
   if(visible && playing){
     const now=performance.now()
-    tick+=Math.min(50,now-last)/1000
+    const elapsed=Math.min(50,now-last)/1000
+    tick+=elapsed
+    distanceTravelled=(distanceTravelled+elapsed*speed*9)%912
     last=now
     paint()
     frame=requestAnimationFrame(animate)
@@ -282,7 +299,7 @@ function paint(){
     c.fillStyle='#161616'
     for(let j=-2;j<=2;j++)c.fillRect(0,mid+10*j,750,.85)
     for(let i=0;i<24;i++){
-      const x=(i*38+tick*9+(rh?41:8))%912-38
+      const x=(i*38+distanceTravelled+(rh?41:8))%912-38
       const pos=(i*5+Math.floor(i/2)*3+tone+rh*3)%9-4
       const y=mid+pos*5
       const digit=((rh?6:1)+7-pos+14)%7+1

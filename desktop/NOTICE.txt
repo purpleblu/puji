@@ -1,0 +1,17 @@
+No7ely / Windows x64
+
+Requires Windows 10 or 11 x64 with Microsoft Edge WebView2 Runtime. If the runtime is missing, get the Evergreen Runtime from https://developer.microsoft.com/microsoft-edge/webview2/.
+
+The application runs locally. It does not need Python or Java installed separately. Recognition results are cached under %LOCALAPPDATA%\No7ely\Cache. You can clear this folder with the application closed. Temporary image files are used during recognition. Save any edited pages before closing.
+
+No7ely uses the unmodified Audiveris 5.11.0 command line distribution with its Java runtime, installed privately. Audiveris is distributed under the GNU AGPL v3. See Audiveris-LICENSE.txt. Corresponding source for the release and build instructions:
+https://github.com/Audiveris/audiveris/tree/5.11.0
+https://github.com/Audiveris/audiveris/archive/refs/tags/5.11.0.zip
+Original binary and distribution:
+https://github.com/Audiveris/audiveris/releases/tag/5.11.0
+
+The app also includes CPython, Pillow, NumPy, OpenCV, pypdfium2 with PDFium, Microsoft WebView2 SDK redistributables, Inter Tight, IBM Plex Mono and Fredoka. See the Python, web/assets, engine and notices directories for the bundled licenses. Third-party components retain their original terms. No rights in the demonstration score or the author's signature are transferred.
+
+Application source and build scripts:
+https://github.com/purpleblu/puji/tree/main/desktop
+
