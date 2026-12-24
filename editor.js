@@ -239,7 +239,7 @@ sheet.onclick=e=>{
 }
 $('save').onclick=()=>{
   if(!current)return
-  const name=current.name+'-'+fmt(index+1)+(annotated?'-puji':'-original')+'.png'
+  const name=current.name+'-'+fmt(index+1)+(annotated?'-No7ely':'-original')+'.png'
   sheet.toBlob(blob=>{
     if(!blob)return message('Could not export. Please try a smaller image.')
     const a=document.createElement('a')

@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#ff62ae">
-<meta name="description" content="谱记 Puji · A private piano score annotation tool. Explore DESIRE or add color-coded numbers to your own sheet music in your browser.">
-<title>Puji 谱记 — Piano Score Annotation Tool</title>
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="description" content="No7ely · A private piano score annotation tool. Explore DESIRE or add color-coded numbers to your own sheet music in your browser.">
+<title>No7ely — Piano Score Annotation Tool</title>
+<link rel="icon" href="assets/logo.svg?v=7" type="image/svg+xml">
 <link rel="preload" href="assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=7">
 <script defer src="desire.js"></script>
-<script defer src="site.js"></script>
-<script defer src="editor.js"></script>
+<script defer src="site.js?v=7"></script>
+<script defer src="editor.js?v=7"></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -24,7 +24,7 @@
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
 </defs></svg>
 <header>
-<a class="brand" href="#top" aria-label="Puji home"><img src="assets/logo.svg" alt="">Puji</a>
+<a class="brand" href="#top" aria-label="No7ely home"><img src="assets/logo.svg?v=7" alt="">No7ely</a>
 <nav id="links"><a href="#desktop">Desktop</a><a href="#workflow">How it works</a><a href="#editor">Editor</a><a href="#faq">FAQ</a></nav>
 <div class="version mono"><i class="keyboard"></i>V.0.1</div>
 <button id="menu" aria-controls="links" aria-expanded="false">Menu +</button>
@@ -34,12 +34,12 @@
 <canvas id="dots" aria-hidden="true"></canvas>
 <div class="chapter"><span>[ 01 / 05 ]</span><span>Piano Score Annotation Tool</span><i></i><span class="cross">+</span></div>
 <div class="cover">
-<h1 aria-label="Puji Score Annotator">
-<svg class="fit puji" aria-hidden="true" preserveAspectRatio="none"><text>PUJI</text></svg>
+<h1 aria-label="No7ely Score Annotator">
+<svg class="fit no7ely" aria-hidden="true" preserveAspectRatio="none"><text>NO7ELY</text></svg>
 <svg class="fit score" aria-hidden="true" preserveAspectRatio="none"><text>SCORE</text></svg>
 <svg class="fit annotator" aria-hidden="true" preserveAspectRatio="none"><text>ANNOTATOR</text></svg>
 </h1>
-<img class="mascot" src="assets/piano.svg" alt="A waving pixel piano in sneakers">
+
 <span class="code mono">SUOGUDANGQIUQIAN</span>
 </div>
 <div class="cta">
@@ -50,10 +50,15 @@
 </div>
 </section>
 <section id="desktop">
-<div class="chapter"><span>[ 02 / 05 ]</span>Puji Desktop<i></i><button id="restore">Reset desktop ↺</button></div>
+<canvas id="screen" aria-hidden="true"></canvas>
+<div class="chapter"><span>[ 02 / 05 ]</span>No7ely Desktop<i></i><button id="restore">Reset desktop ↺</button></div>
 <div class="desk corners">
-<article class="window flow"><div class="bar"><button></button><span>Note Parade</span></div>
-<canvas id="parade" width="1500" height="750" aria-label="Bouncing notes with pink right-hand and blue left-hand numbers"></canvas>
+<div class="traces" aria-hidden="true">
+<div class="trace"><div class="bar"><span>R.H. / 01</span></div></div>
+<div class="trace"><div class="bar"><span>L.H. / 02</span></div></div>
+</div>
+<article class="window flow"><div class="bar"><button></button><span>Note Stream</span></div>
+<canvas id="parade" width="1500" height="750" aria-label="Slowly drifting notes with pink right-hand and blue left-hand numbers"></canvas>
 <div class="status mono"><button id="pause">Ⅱ Pause</button><span><b class="pink">■</b> Right hand</span><span><b class="blue">■</b> Left hand</span></div>
 </article>
 <article class="window keys"><div class="bar"><button></button><span>Key Signature</span></div>
@@ -62,16 +67,15 @@
 <article class="window layers"><div class="bar"><button></button><span>Annotations</span></div>
 <div class="layer"><span class="numbers"><b class="pink">1</b><b class="blue">7</b></span><button class="switch" id="badges" aria-pressed="true" aria-label="Animated annotations">On</button></div></article>
 <article class="window about"><div class="bar"><button></button><span>About</span></div>
-<div><img src="assets/logo.svg" alt=""><div><strong>Puji</strong><br>Version 0.1<br>Made with love ♥</div></div></article>
-<div class="scribble" aria-hidden="true">Try a new key!
-<svg viewBox="0 0 96 48"><path d="M2 3Q48 1 44 25C41 43 26 28 35 22Q54 6 90 41L74 38M90 41l-6-16"/></svg></div>
+<div><img src="assets/logo.svg?v=7" alt=""><div><strong>No7ely</strong><br>Version 0.1<br>Made with love ♥</div></div></article>
+
 </div>
 </section>
 <section id="workflow">
 <div class="chapter"><span>[ 03 / 05 ]</span>How it works<i></i><span>Case study / Desire</span></div>
 <h2>Give your pencil<br>a break<span>.</span></h2>
 <div class="columns">
-<article><div class="stat">8</div><small>Pages</small><h3>Recognize</h3><p>Puji’s local app reads the staves, clefs and notes. We ran all eight pages of DESIRE through it for this demo.</p></article>
+<article><div class="stat">8</div><small>Pages</small><h3>Recognize</h3><p>No7ely’s local app reads the staves, clefs and notes. We ran all eight pages of DESIRE through it for this demo.</p></article>
 <article><div class="stat">2,070</div><small>Notes</small><h3>Annotate</h3><p>See each pitch as a number from 1 to 7. Follow pink with your right hand and blue with your left. Tap a number to correct it.</p></article>
 <article><div class="stat">1</div><small>Click to save</small><h3>Export</h3><p>Choose the original or annotated view and download that page as a PNG. Print it or keep it on your music stand.</p></article>
 </div>
@@ -103,21 +107,21 @@
 <h2>Any questions<span>?</span></h2>
 <details><summary>Are the numbers fingerings?</summary><p>They’re pitch names. C is 1, D is 2, and so on up to B at 7. The numbers repeat each octave. Look at the staff for octave and rhythm.</p></details>
 <details><summary>What does the key signature switch do?</summary><p>DESIRE has five sharps. With the switch on, the numbers include sharps from the key signature. Switch it off to keep only accidentals marked within the measure. Your manual marks stay as you wrote them.</p></details>
-<details><summary>Can Puji read my own score?</summary><p>The local version can recognize images and PDFs. Online recognition is in development. In this editor, open a JPG, PNG or WebP, pick a hand and number, then tap the page to place it. Tap an existing label to edit it.</p></details>
+<details><summary>Can No7ely read my own score?</summary><p>The local version can recognize images and PDFs. Online recognition is in development. In this editor, open a JPG, PNG or WebP, pick a hand and number, then tap the page to place it. Tap an existing label to edit it.</p></details>
 <details><summary>How accurate is the demo?</summary><p>DESIRE was processed in advance. The upper staff is marked for the right hand and the lower for the left. Check chords, hand crossings and clef changes against the original before practicing.</p></details>
 <details><summary>Where do my files go?</summary><p>Images and edits stay in this tab. You can switch between your pages and DESIRE while you work. Download each page you want to keep before refreshing or leaving.</p></details>
 </section>
 </main>
 <footer>
-<div class="foot"><a href="#top" class="brand"><img src="assets/logo.svg" alt="">谱记</a>
+<div class="foot"><a href="#top" class="brand"><svg class="inverse" aria-hidden="true" viewBox="0 0 44 44"><use href="assets/logo.svg?v=7#mark"/></svg>No7ely</a>
 <div><a href="#desktop">Desktop</a><a href="#workflow">How it works</a><a href="#faq">FAQ</a></div>
 <div><button class="demo">Try Demo</button><button class="pick">Upload Score</button><button class="local">Local Version</button></div>
 <div class="signature" aria-label="Signature space"><!-- Author signature --></div>
 <a href="#top">Back to top ↑</a></div>
-<svg class="fit wordmark" aria-label="Puji" preserveAspectRatio="none"><text>PUJI</text></svg>
-<div class="end mono"><span>© Puji 2026</span><span>Made with love ♥</span><span>V.0.1</span></div>
+<svg class="fit wordmark" aria-label="No7ely" preserveAspectRatio="none"><text>NO7ELY</text></svg>
+<div class="end mono"><span>© No7ely 2026</span><span>Made with love ♥</span><span>V.0.1</span></div>
 </footer>
-<dialog id="localInfo" class="window" aria-labelledby="localTitle"><div class="bar"><button aria-label="Close" class="close"></button><span>Puji / Version 0.1</span></div>
+<dialog id="localInfo" class="window" aria-labelledby="localTitle"><div class="bar"><button aria-label="Close" class="close"></button><span>No7ely / Version 0.1</span></div>
 <div class="message"><h3 id="localTitle">Local version</h3><p>The Windows build uses Audiveris to recognize piano scores from images and PDFs on your computer. It’s a private prototype. A public installer isn’t available yet.</p><p>Already have it? Run <b>打开谱记.cmd</b> first, then open the local app.</p><a class="btn solid" href="http://127.0.0.1:8765/" target="_blank" rel="noopener noreferrer">Open local app <svg><use href="#arrow"/></svg></a><button class="demo">Try Demo</button></div></dialog>
 <dialog id="change" class="window" aria-labelledby="editTitle"><div class="bar"><button aria-label="Close" class="close"></button><span id="editTitle">Edit number</span></div><div class="message">
 <div id="controls"></div><div class="confirm"><button id="remove">Delete</button><button class="solid" id="apply">Apply ↵</button></div></div></dialog>

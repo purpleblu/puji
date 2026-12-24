@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 44">
-<path fill="#161616" d="M12 6 42 0v30a9 8 0 1 1-6-7V12l-18 4v19a9 8 0 1 1-6-7Z"/>
-<circle cx="32" cy="31" r="12" fill="#ff56a6" stroke="#161616" stroke-width="2"/>
-<path d="M28 28l5-3v12" stroke="#161616" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <g id="mark">
+    <path fill="currentColor" d="M2 2h40v7L24 36l-8-5 14-21H2z"/>
+    <circle cx="7" cy="19" r="5" fill="#155af4"/>
+    <circle cx="17" cy="33" r="10" fill="#ff3b94"/>
+  </g>
+</svg>
