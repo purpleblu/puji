@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 [assembly:System.Reflection.AssemblyTitle("No7ely")]
-[assembly:System.Reflection.AssemblyVersion("0.1.0.0")]
+[assembly:System.Reflection.AssemblyVersion("0.1.1.0")]
 
 class No7ely : Form {
     readonly string root=AppDomain.CurrentDomain.BaseDirectory;

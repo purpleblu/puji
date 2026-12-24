@@ -87,8 +87,15 @@ if __name__=='__main__':
     server.host='127.0.0.1:'+str(server.server_port)
     print('http://'+server.host+PREFIX,flush=True)
     def parent():
-        try:sys.stdin.buffer.read(1)
-        finally:server.shutdown()
+        # Monitor the launcher's lifetime without blocking the Windows CRT on stdin.
+        import ctypes
+        from ctypes import wintypes
+        kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+        kernel.OpenProcess.restype=wintypes.HANDLE
+        handle=kernel.OpenProcess(0x00100000,False,os.getppid())
+        if handle:
+            kernel.WaitForSingleObject(wintypes.HANDLE(handle),0xFFFFFFFF)
+            kernel.CloseHandle(wintypes.HANDLE(handle))
+            server.shutdown()
     threading.Thread(target=parent,daemon=True).start()
     server.serve_forever()
-

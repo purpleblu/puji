@@ -83,5 +83,5 @@ if __name__=='__main__':
     if '--test' in sys.argv:
         with tempfile.TemporaryDirectory(dir=build) as state:
             os.environ['LOCALAPPDATA']=state
-            run(app/'python/python.exe','-B','-c',"import server,json; result=json.loads(server.identify(open('web/scores/1.jpg','rb').read())); print(result['key'],len(result['notes']));assert len(result['notes'])>=200 and result['key']==5",cwd=app,timeout=260)
+            run(sys.executable,'-B',here/'smoke.py',cwd=app,timeout=260)
     if '--stage' not in sys.argv:package()

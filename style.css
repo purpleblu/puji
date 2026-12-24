@@ -339,7 +339,7 @@ footer{padding:30px var(--pad) 20px}
 
 .signature img,.brand .autograph{display:block;width:100%;height:auto}
 .brand .autograph{width:clamp(106px,10vw,155px);margin:6px 0 0 9px}
-.velocity{top:69%;left:74.5%;width:17%;z-index:4}
+.velocity{top:69%;left:76.7%;width:17%;z-index:4}
 .dialSpeed{display:flex;align-items:center;justify-content:space-between;padding:.65em .9em .1em}
 .dialSpeed output{font:500 clamp(17px,1.7vw,40px) Mono;letter-spacing:-.06em}
 .dialSpeed button{font:500 18px Mono;width:1.6em;height:1.6em;padding:0}
@@ -348,5 +348,7 @@ footer{padding:30px var(--pad) 20px}
 #speed::-webkit-slider-thumb{appearance:none;width:13px;height:17px;margin-top:-8px;background:var(--pink);border:var(--line);border-radius:0}
 #speed::-moz-range-track{background:var(--ink);height:1px}
 #speed::-moz-range-thumb{border:var(--line);height:17px;width:13px;background:var(--pink);border-radius:0}
-@media(max-width:1060px){.velocity{left:78%;width:21%}.brand .autograph{display:none}}
+@media(max-width:1060px){.velocity{left:80.5%;width:19.5%}.dialSpeed{padding:.6em .4em .1em}.dialSpeed button{width:24px}.brand .autograph{display:none}}
 @media(max-width:760px){.desk .velocity{width:79%;max-width:282px;align-self:end;order:-1}.dialSpeed button{height:32px;width:34px}.dialSpeed output{font-size:20px}.signature img{max-width:205px}}
+
+.signature img,.brand .autograph,.sign img{filter:url(#inkOnly)}

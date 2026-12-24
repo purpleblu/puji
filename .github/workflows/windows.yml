@@ -48,3 +48,6 @@ jobs:
           [[ "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           sha256sum -c "$file.sha256"
           gh release create "v$ver" "$file" "$file.sha256" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "No7ely $ver · Windows x64" --notes "Local piano score recognition for images and PDFs. Includes Python, Audiveris and Java. Requires Microsoft Edge WebView2 Runtime. Unsigned build. Use the SHA-256 file to verify your download. See desktop/ in the source archive for build instructions and third-party notices."
+          if [[ "$ver" == "0.1.1" ]]; then
+            gh release edit v0.1.0 --repo "$GITHUB_REPOSITORY" --prerelease --title "No7ely 0.1.0 · Superseded" --notes "Use v0.1.1 or newer. The first build could stall while loading the recognition engine on Windows. https://github.com/purpleblu/puji/releases/latest"
+          fi
