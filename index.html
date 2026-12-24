@@ -10,9 +10,9 @@
 <link rel="icon" href="assets/logo.svg?v=7" type="image/svg+xml">
 <link rel="preload" href="assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script defer src="desire.js"></script>
-<script defer src="site.js?v=7"></script>
+<script defer src="site.js?v=8"></script>
 <script defer src="editor.js?v=7"></script>
 </head>
 <body id="top">
@@ -34,8 +34,10 @@
 <canvas id="dots" aria-hidden="true"></canvas>
 <div class="chapter"><span>[ 01 / 05 ]</span><span>Piano Score Annotation Tool</span><i></i><span class="cross">+</span></div>
 <div class="cover">
+<canvas id="globe" aria-hidden="true"></canvas>
+<svg class="offset" viewBox="0 0 56 56" aria-hidden="true"><path d="M1 1 53 53M53 7V53H7"/></svg>
 <h1 aria-label="No7ely Score Annotator">
-<svg class="fit no7ely" aria-hidden="true" preserveAspectRatio="none"><text>NO7ELY</text></svg>
+<svg class="fit no7ely" aria-hidden="true" preserveAspectRatio="none"><text>NO<tspan>7</tspan>ELY</text></svg>
 <svg class="fit score" aria-hidden="true" preserveAspectRatio="none"><text>SCORE</text></svg>
 <svg class="fit annotator" aria-hidden="true" preserveAspectRatio="none"><text>ANNOTATOR</text></svg>
 </h1>
@@ -53,13 +55,17 @@
 <canvas id="screen" aria-hidden="true"></canvas>
 <div class="chapter"><span>[ 02 / 05 ]</span>No7ely Desktop<i></i><button id="restore">Reset desktop ↺</button></div>
 <div class="desk corners">
-<div class="traces" aria-hidden="true">
-<div class="trace"><div class="bar"><span>R.H. / 01</span></div></div>
-<div class="trace"><div class="bar"><span>L.H. / 02</span></div></div>
-</div>
+<article class="window scaleBox"><div class="bar"><button></button><span>Scale / 01–07</span></div>
+<div class="scaleRow"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></article>
+<article class="window countBox"><div class="bar"><button></button><span>Desire / 08 pp.</span></div>
+<div class="tally"><strong>2,070</strong><span>NOTES</span></div><div class="ticks" aria-hidden="true"></div></article>
 <article class="window flow"><div class="bar"><button></button><span>Note Stream</span></div>
-<canvas id="parade" width="1500" height="750" aria-label="Slowly drifting notes with pink right-hand and blue left-hand numbers"></canvas>
-<div class="status mono"><button id="pause">Ⅱ Pause</button><span><b class="pink">■</b> Right hand</span><span><b class="blue">■</b> Left hand</span></div>
+<canvas id="parade" width="1500" height="536" aria-label="Slowly drifting notes with pink right-hand and blue left-hand numbers"></canvas>
+<div class="meters mono">
+<div class="meter"><b>Right hand</b><span>1,174</span><i class="pink" aria-hidden="true"></i></div>
+<div class="meter"><b>Left hand</b><span>896</span><i class="blue" aria-hidden="true"></i></div>
+</div>
+<div class="status mono"><button id="pause">Ⅱ Pause</button><span>Desire / Notes</span><span class="readout">01 — 07</span></div>
 </article>
 <article class="window keys"><div class="bar"><button></button><span>Key Signature</span></div>
 <div class="dial"><button id="backKey" aria-label="Previous key">←</button><strong id="keyName"></strong><button id="nextKey" aria-label="Next key">→</button></div>
