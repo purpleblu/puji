@@ -352,3 +352,12 @@ footer{padding:30px var(--pad) 20px}
 @media(max-width:760px){.desk .velocity{width:79%;max-width:282px;align-self:end;order:-1}.dialSpeed button{height:32px;width:34px}.dialSpeed output{font-size:20px}.signature img{max-width:205px}}
 
 .signature img,.brand .autograph,.sign img{filter:url(#inkOnly)}
+
+#localInfo .release{display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:var(--line);font-size:12px;margin-bottom:19px}
+#localTitle{font:800 clamp(31px,7vw,49px)/1 Tight;letter-spacing:-.055em;margin:0}
+#localInfo .message p{line-height:1.4}
+#localInfo .message .requirements{font-size:14px;margin:13px 0}
+.requirements a{text-decoration:underline;text-underline-offset:2px}
+#windowsDownload{height:55px;margin:0;background:var(--pink);color:var(--ink);border:var(--line);padding:0 8px}
+#windowsDownload:hover{background:var(--ink);color:white}
+@media(max-width:480px){#localInfo .message{padding:16px}#localInfo .release{font-size:11px}}
